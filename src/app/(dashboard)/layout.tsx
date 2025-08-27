@@ -1,0 +1,14 @@
+import { SidebarNav } from '@/components/sidebar-nav';
+import { DashboardHeader } from '@/components/dashboard-header';
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen w-full">
+      <SidebarNav />
+      <div className="flex flex-1 flex-col">
+        <DashboardHeader />
+        <main className="flex-1 bg-muted/30 p-4 md:p-8">{children}</main>
+      </div>
+    </div>
+  );
+}

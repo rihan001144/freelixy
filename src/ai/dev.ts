@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/gig-generator.ts';
+import '@/ai/flows/profile-optimizer.ts';
+import '@/ai/flows/proposal-writer.ts';
