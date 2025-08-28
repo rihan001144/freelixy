@@ -18,10 +18,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Badge } from './ui/badge';
+import { Logo } from './logo';
 
 const mobileNavItems = [
     { href: '/dashboard', icon: Home, label: 'Dashboard' },
@@ -44,14 +45,12 @@ export function DashboardHeader() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="sm:max-w-xs">
-          <nav className="grid gap-6 text-lg font-medium">
-             <Link
-                href="#"
-                className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
-              >
-                <Bot className="h-5 w-5 transition-all group-hover:scale-110" />
-                <span className="sr-only">Freelixy</span>
-            </Link>
+           <SheetHeader>
+            <SheetTitle>
+              <Logo />
+            </SheetTitle>
+          </SheetHeader>
+          <nav className="grid gap-6 text-lg font-medium mt-4">
             {mobileNavItems.map(item => (
                 <Link
                     key={item.label}
