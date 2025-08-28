@@ -58,7 +58,7 @@ const mobileNavItems = [
 
 export function DashboardHeader() {
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 sm:px-6">
       <Sheet>
         <SheetTrigger asChild>
           <Button size="icon" variant="outline" className="sm:hidden">
@@ -66,18 +66,18 @@ export function DashboardHeader() {
             <span className="sr-only">Toggle Menu</span>
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="sm:max-w-xs">
-          <SheetHeader>
+        <SheetContent side="left" className="sm:max-w-xs bg-card">
+          <SheetHeader className='border-b pb-4'>
             <SheetTitle>
               <Logo />
             </SheetTitle>
           </SheetHeader>
-          <nav className="grid gap-6 text-lg font-medium mt-4">
+          <nav className="grid gap-2 text-lg font-medium mt-4">
             {mobileNavItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+                className="flex items-center gap-4 rounded-lg px-3 py-2 text-muted-foreground hover:text-primary"
               >
                 <item.icon className="h-5 w-5" />
                 {item.label}
@@ -90,20 +90,17 @@ export function DashboardHeader() {
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
         <Input
           type="search"
-          placeholder="Search..."
+          placeholder="Search features..."
           className="w-full rounded-lg bg-secondary pl-8 md:w-[200px] lg:w-[336px]"
         />
       </div>
 
       <div className="flex items-center gap-4 ml-auto">
-        <Button variant="outline" size="icon">
-            <LayoutGrid className='h-4 w-4'/>
-        </Button>
-         <Badge variant="secondary" className="whitespace-nowrap">7/10 generations left</Badge>
+         <Badge variant="outline" className="whitespace-nowrap border-primary/50 text-primary">7/10 generations left</Badge>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon"
               className="overflow-hidden rounded-full"
             >
