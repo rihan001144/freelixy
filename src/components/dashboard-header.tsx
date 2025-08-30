@@ -104,12 +104,10 @@ export function DashboardHeader() {
               size="icon"
               className="overflow-hidden rounded-full"
             >
-              <Avatar>
-                <AvatarImage
-                  src="https://picsum.photos/32/32"
-                  data-ai-hint="profile picture"
-                />
-                <AvatarFallback>U</AvatarFallback>
+              <Avatar className='h-9 w-9'>
+                <AvatarFallback className='bg-primary/20 text-primary font-semibold text-lg border-2 border-primary/50 shadow-inner_sm'>
+                  U
+                </AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
