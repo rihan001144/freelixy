@@ -12,6 +12,7 @@ import {z} from 'genkit';
 
 const ThumbnailMakerInputSchema = z.object({
   prompt: z.string().describe('A prompt describing the desired thumbnail image.'),
+  text: z.string().describe('The text to include in the thumbnail image.'),
 });
 export type ThumbnailMakerInput = z.infer<typeof ThumbnailMakerInputSchema>;
 
@@ -30,16 +31,18 @@ const thumbnailMakerFlow = ai.defineFlow(
     inputSchema: ThumbnailMakerInputSchema,
     outputSchema: ThumbnailMakerOutputSchema,
   },
-  async ({prompt}) => {
+  async ({prompt, text}) => {
     const {media} = await ai.generate({
-      model: 'googleai/imagen-4.0-fast-generate-001',
+      model: 'googleai/gemini-2.0-flash-preview-image-generation',
       prompt: `Create a visually appealing, professional, and click-worthy gig thumbnail for a freelancer marketplace like Fiverr or Upwork. The thumbnail should be eye-catching and clearly communicate the service offered.
 
       Design prompt: "${prompt}"
-
-      Do not include any text in the image. The thumbnail should be clean, modern, and high-resolution.`,
+      
+      Include the following text in the image, making it a prominent and readable part of the design: "${text}"
+      
+      The thumbnail should be clean, modern, and high-resolution.`,
       config: {
-        aspectRatio: '16:9',
+        responseModalities: ['IMAGE', 'TEXT'],
       },
     });
     if (!media.url) {

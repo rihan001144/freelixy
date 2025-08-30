@@ -21,9 +21,11 @@ import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import Image from 'next/image';
+import { Input } from '@/components/ui/input';
 
 const formSchema = z.object({
   prompt: z.string().min(10, { message: 'Please enter a prompt with at least 10 characters.' }),
+  text: z.string().min(2, { message: 'Please enter text for the thumbnail.' }),
 });
 
 export function ThumbnailMakerForm() {
@@ -35,6 +37,7 @@ export function ThumbnailMakerForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       prompt: '',
+      text: '',
     },
   });
 
@@ -82,9 +85,22 @@ export function ThumbnailMakerForm() {
                 name="prompt"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Describe your thumbnail</FormLabel>
+                    <FormLabel>Describe your thumbnail design</FormLabel>
                     <FormControl>
                       <Textarea placeholder="e.g., A modern, minimalist logo design for a tech startup on a dark background" className="min-h-[150px]" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="text"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Text for Thumbnail</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., Pro Web Design" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
