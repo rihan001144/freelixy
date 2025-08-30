@@ -1,17 +1,16 @@
-import { ImageIcon } from "lucide-react";
+import { ThumbnailMakerForm } from "./thumbnail-maker-form";
 
 export default function ThumbnailMakerPage() {
-  return (
-    <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed shadow-sm">
-      <div className="flex flex-col items-center gap-2 text-center">
-        <ImageIcon className="h-16 w-16 text-muted-foreground" />
-        <h3 className="text-2xl font-bold tracking-tight">
-          Thumbnail Maker Coming Soon
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          This feature is currently under development. Check back later!
-        </p>
+    return (
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold tracking-tight">AI Thumbnail Maker</h1>
+          <p className="text-muted-foreground mt-2">
+            Describe your ideal thumbnail and let AI create it for you.
+          </p>
+        </div>
+        <ThumbnailMakerForm />
       </div>
-    </div>
-  );
-}
+    );
+  }
+  
