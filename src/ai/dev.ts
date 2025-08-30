@@ -4,3 +4,4 @@ config();
 import '@/ai/flows/gig-generator.ts';
 import '@/ai/flows/profile-optimizer.ts';
 import '@/ai/flows/proposal-writer.ts';
+import '@/ai/flows/seo-audit.ts';
