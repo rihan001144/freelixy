@@ -6,3 +6,4 @@ import '@/ai/flows/profile-optimizer.ts';
 import '@/ai/flows/proposal-writer.ts';
 import '@/ai/flows/seo-audit.ts';
 import '@/ai/flows/thumbnail-maker.ts';
+import '@/ai/flows/trending-gigs-finder.ts';
