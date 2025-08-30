@@ -54,13 +54,6 @@ export function SidebarNav() {
           ))}
         </nav>
         <div className="mt-auto flex flex-col gap-1 p-4">
-             <Link
-                href="#"
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-primary/10"
-              >
-                <Settings className="h-5 w-5" />
-                <span>Settings</span>
-              </Link>
         </div>
     </aside>
   );

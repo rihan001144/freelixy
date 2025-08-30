@@ -115,9 +115,6 @@ export function DashboardHeader() {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem asChild>
-              <Link href="#">Settings</Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
               <Link href="#">Support</Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
