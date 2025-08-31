@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Logo } from "@/components/logo"
 import LandingFooter from "@/components/landing-footer"
 import LandingHeader from "@/components/landing-header"
 import LandingHero from "@/components/landing-hero"

@@ -17,7 +17,7 @@ export default function SignupPage() {
     <Card className="mx-auto max-w-sm">
       <CardHeader>
         <div className="flex justify-center mb-4">
-          <Logo />
+          
         </div>
         <CardTitle className="text-xl">Sign Up</CardTitle>
         <CardDescription>
