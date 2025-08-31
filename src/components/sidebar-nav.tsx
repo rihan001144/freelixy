@@ -19,7 +19,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { Logo } from './logo';
 import { cn } from '@/lib/utils';
 
 const navItems = [
@@ -40,7 +39,9 @@ export function SidebarNav() {
   return (
     <aside className="hidden w-64 flex-col border-r bg-card sm:flex">
         <div className="flex items-center h-16 border-b px-6">
-            <Logo />
+            <Link href="/" className="flex items-center gap-2" aria-label="Freelixy Home">
+                <span className="text-lg font-bold tracking-tight text-foreground">Freelixy</span>
+            </Link>
         </div>
         <nav className="flex flex-col gap-1 p-4">
           {navItems.map((item) => (

@@ -33,7 +33,6 @@ import {
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Badge } from './ui/badge';
-import { Logo } from './logo';
 import { Input } from './ui/input';
 
 const mobileNavItems = [
@@ -73,7 +72,9 @@ export function DashboardHeader() {
         <SheetContent side="left" className="sm:max-w-xs bg-card">
           <SheetHeader className='border-b pb-4'>
             <SheetTitle>
-              <Logo />
+              <Link href="/" className="flex items-center gap-2" aria-label="Freelixy Home">
+                <span className="text-lg font-bold tracking-tight text-foreground">Freelixy</span>
+              </Link>
             </SheetTitle>
           </SheetHeader>
           <nav className="grid gap-2 text-lg font-medium mt-4">
