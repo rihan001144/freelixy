@@ -11,6 +11,7 @@ import {
   Settings,
   Home,
   Target,
+  Type,
 } from 'lucide-react';
 import {
   Tooltip,
@@ -28,6 +29,7 @@ const navItems = [
   { href: '/dashboard/proposal-writer', icon: FileText, label: 'Proposal Writer' },
   { href: '/dashboard/seo-audit', icon: BarChart, label: 'SEO Audit' },
   { href: '/dashboard/thumbnail-maker', icon: ImageIcon, label: 'Thumbnail Maker' },
+  { href: '/dashboard/thumbnail-suggestion', icon: Type, label: 'Thumbnail Suggestion' },
   { href: '/dashboard/trending-gigs', icon: TrendingUp, label: 'Trending Gigs' },
   { href: '/dashboard/requirement-analyzer', icon: Target, label: 'Requirement Analyzer' },
 ];

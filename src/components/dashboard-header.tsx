@@ -13,6 +13,7 @@ import {
   Search,
   MessageSquare,
   Target,
+  Type,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -54,6 +55,7 @@ const mobileNavItems = [
     icon: ImageIcon,
     label: 'Thumbnail Maker',
   },
+  { href: '/dashboard/thumbnail-suggestion', icon: Type, label: 'Thumbnail Suggestion' },
   { href: '/dashboard/trending-gigs', icon: TrendingUp, label: 'Trending Gigs' },
   { href: '/dashboard/requirement-analyzer', icon: Target, label: 'Requirement Analyzer' },
 ];

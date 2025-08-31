@@ -14,6 +14,7 @@ import {
   TrendingUp,
   ArrowRight,
   Target,
+  Type,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -52,6 +53,13 @@ const features = [
     description: 'Design click-worthy gig thumbnails.',
     href: '/dashboard/thumbnail-maker',
     glowColor: 'from-pink-500/50 to-pink-500/0',
+  },
+   {
+    icon: <Type className="w-8 h-8 text-primary" />,
+    title: 'Thumbnail Suggestion',
+    description: 'Get ideas for thumbnail text, fonts, and colors.',
+    href: '/dashboard/thumbnail-suggestion',
+    glowColor: 'from-orange-500/50 to-orange-500/0',
   },
   {
     icon: <TrendingUp className="w-8 h-8 text-primary" />,

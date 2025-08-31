@@ -8,3 +8,4 @@ import '@/ai/flows/seo-audit.ts';
 import '@/ai/flows/thumbnail-maker.ts';
 import '@/ai/flows/trending-gigs-finder.ts';
 import '@/ai/flows/requirement-analyzer.ts';
+import '@/ai/flows/thumbnail-suggestion.ts';
