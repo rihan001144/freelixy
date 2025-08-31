@@ -24,7 +24,7 @@ export default function LandingHeader() {
           </nav>
           <div className="flex items-center gap-2">
             <Button variant="ghost" asChild>
-              <Link href="/login">Sign In</Link>
+              <Link href="/signup">Sign In</Link>
             </Button>
             <Button asChild>
               <Link href="/signup">Get Started Free</Link>
