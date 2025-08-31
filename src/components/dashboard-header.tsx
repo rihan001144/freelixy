@@ -1,3 +1,4 @@
+'use client';
 import Link from 'next/link';
 import {
   Bot,
@@ -14,6 +15,7 @@ import {
   MessageSquare,
   Target,
   Type,
+  LogOut,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -34,6 +36,11 @@ import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Badge } from './ui/badge';
 import { Input } from './ui/input';
+import { useAuth } from '@/hooks/use-auth';
+import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 const mobileNavItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
@@ -60,6 +67,28 @@ const mobileNavItems = [
 ];
 
 export function DashboardHeader() {
+  const { user } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      toast({
+        title: "Logged out",
+        description: "You have been successfully logged out.",
+      });
+      router.push('/login');
+    } catch (error) {
+      toast({
+        title: "Logout failed",
+        description: "An error occurred during logout. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 sm:px-6">
       <Sheet>
@@ -102,19 +131,23 @@ export function DashboardHeader() {
               className="overflow-hidden rounded-full"
             >
               <Avatar className='h-9 w-9'>
+                 <AvatarImage src={user?.photoURL ?? ''} alt={user?.displayName ?? 'User'} />
                 <AvatarFallback className='bg-primary/20 text-primary font-semibold text-lg border-2 border-primary/50 shadow-inner_sm'>
-                  U
+                   {user?.displayName?.charAt(0).toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
+            <DropdownMenuLabel>{user?.displayName || 'My Account'}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link href="mailto:contact.freelixy@gmail.com">Support</Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link href="/login">Logout</Link>
+            <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Logout</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
