@@ -42,6 +42,7 @@ export default function SignupPage() {
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
             <Input id="password" type="password" />
+            <p className="text-xs text-muted-foreground">Please save your password. You'll need it to log in.</p>
           </div>
           <Button type="submit" className="w-full" asChild>
              <Link href="/dashboard">Create an account</Link>
