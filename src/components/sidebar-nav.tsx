@@ -10,6 +10,7 @@ import {
   TrendingUp,
   Settings,
   Home,
+  Target,
 } from 'lucide-react';
 import {
   Tooltip,
@@ -28,6 +29,7 @@ const navItems = [
   { href: '/dashboard/seo-audit', icon: BarChart, label: 'SEO Audit' },
   { href: '/dashboard/thumbnail-maker', icon: ImageIcon, label: 'Thumbnail Maker' },
   { href: '/dashboard/trending-gigs', icon: TrendingUp, label: 'Trending Gigs' },
+  { href: '/dashboard/requirement-analyzer', icon: Target, label: 'Requirement Analyzer' },
 ];
 
 export function SidebarNav() {

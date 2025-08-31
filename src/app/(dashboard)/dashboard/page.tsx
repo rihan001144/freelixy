@@ -13,6 +13,7 @@ import {
   ImageIcon,
   TrendingUp,
   ArrowRight,
+  Target,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -59,6 +60,13 @@ const features = [
     href: '/dashboard/trending-gigs',
     glowColor: 'from-red-500/50 to-red-500/0',
   },
+  {
+    icon: <Target className="w-8 h-8 text-primary" />,
+    title: 'Requirement Analyzer',
+    description: 'Break down job posts into actionable insights.',
+    href: '/dashboard/requirement-analyzer',
+    glowColor: 'from-teal-500/50 to-teal-500/0',
+  },
 ];
 
 export default function DashboardPage() {
@@ -72,7 +80,7 @@ export default function DashboardPage() {
       </div>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {features.map((feature) => (
-          <Link href={feature.href} key={feature.title} className="group relative">
+           <Link href={feature.href} key={feature.title} className="group relative block h-full">
             <Card className="relative overflow-hidden bg-secondary/50 border-border/50 group-hover:border-primary/50 transition-all duration-300 h-full flex flex-col">
               <div
                 className={`absolute -inset-px bg-gradient-to-r ${feature.glowColor} rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300`}

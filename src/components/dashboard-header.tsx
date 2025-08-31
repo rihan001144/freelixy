@@ -12,6 +12,7 @@ import {
   LayoutGrid,
   Search,
   MessageSquare,
+  Target,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -54,6 +55,7 @@ const mobileNavItems = [
     label: 'Thumbnail Maker',
   },
   { href: '/dashboard/trending-gigs', icon: TrendingUp, label: 'Trending Gigs' },
+  { href: '/dashboard/requirement-analyzer', icon: Target, label: 'Requirement Analyzer' },
 ];
 
 export function DashboardHeader() {
